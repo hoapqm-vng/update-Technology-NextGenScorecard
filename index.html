@@ -91,6 +91,7 @@
     letter-spacing: .26em; text-transform: uppercase; color: rgba(255,255,255,.92);
   }
   .sheet-header .titleblock .tag .dot { width: 6px; height: 6px; background: var(--vng-yellow); border-radius: 99px; }
+  /* Technology track badge in header */
   .track-badge {
     display: inline-flex; align-items: center; gap: 8px;
     background: rgba(13,13,13,.28); border: 1px solid rgba(255,255,255,.22);
@@ -213,9 +214,13 @@
   .cat[data-cat="G"] .pip.on { background: #FAC30A; border-color: #FAC30A; color: #fff; box-shadow: 0 2px 8px rgba(250,195,10,.35); }
   .cat[data-cat="S"] .pip.on { background: #FF9B1E; border-color: #FF9B1E; color: #fff; box-shadow: 0 2px 8px rgba(255,155,30,.35); }
   .cat[data-cat="P"] .pip.on { background: #0D0D0D; border-color: #0D0D0D; color: var(--vng-yellow); box-shadow: 0 2px 8px rgba(13,13,13,.3); }
+  .score-wt {
+    margin-left: auto; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: rgba(13,13,13,.3); flex: 0 0 auto; white-space: nowrap;
+  }
   .score-val {
-    margin-left: auto; font-family: var(--font-display); font-size: 13px; font-weight: 800;
-    color: rgba(13,13,13,.3); letter-spacing: -.01em; flex: 0 0 auto;
+    font-family: var(--font-display); font-size: 13px; font-weight: 800;
+    color: rgba(13,13,13,.3); letter-spacing: -.01em; flex: 0 0 auto; white-space: nowrap; margin-left: 6px;
   }
   .score-val.has-score { color: var(--ink); }
 
@@ -358,7 +363,10 @@
             <button class="pip" data-key="culture" data-val="1">1</button>
             <button class="pip" data-key="culture" data-val="2">2</button>
             <button class="pip" data-key="culture" data-val="3">3</button>
-            <span class="score-val" id="sv-culture">—&thinsp;/&thinsp;3</span>
+            <button class="pip" data-key="culture" data-val="4">4</button>
+            <button class="pip" data-key="culture" data-val="5">5</button>
+            <span class="score-wt">×6 · 30%</span>
+            <span class="score-val" id="sv-culture">—&thinsp;/&thinsp;5</span>
           </div>
         </div>
       </div>
@@ -374,7 +382,11 @@
             <span class="score-lbl">Score</span>
             <button class="pip" data-key="gaming" data-val="1">1</button>
             <button class="pip" data-key="gaming" data-val="2">2</button>
-            <span class="score-val" id="sv-gaming">—&thinsp;/&thinsp;2</span>
+            <button class="pip" data-key="gaming" data-val="3">3</button>
+            <button class="pip" data-key="gaming" data-val="4">4</button>
+            <button class="pip" data-key="gaming" data-val="5">5</button>
+            <span class="score-wt">×4 · 20%</span>
+            <span class="score-val" id="sv-gaming">—&thinsp;/&thinsp;5</span>
           </div>
         </div>
       </div>
@@ -391,7 +403,10 @@
             <button class="pip" data-key="soft" data-val="1">1</button>
             <button class="pip" data-key="soft" data-val="2">2</button>
             <button class="pip" data-key="soft" data-val="3">3</button>
-            <span class="score-val" id="sv-soft">—&thinsp;/&thinsp;3</span>
+            <button class="pip" data-key="soft" data-val="4">4</button>
+            <button class="pip" data-key="soft" data-val="5">5</button>
+            <span class="score-wt">×6 · 30%</span>
+            <span class="score-val" id="sv-soft">—&thinsp;/&thinsp;5</span>
           </div>
         </div>
       </div>
@@ -409,7 +424,9 @@
             <button class="pip" data-key="past" data-val="2">2</button>
             <button class="pip" data-key="past" data-val="3">3</button>
             <button class="pip" data-key="past" data-val="4">4</button>
-            <span class="score-val" id="sv-past">—&thinsp;/&thinsp;4</span>
+            <button class="pip" data-key="past" data-val="5">5</button>
+            <span class="score-wt">×8 · 40%</span>
+            <span class="score-val" id="sv-past">—&thinsp;/&thinsp;5</span>
           </div>
         </div>
       </div>
@@ -427,7 +444,7 @@
       </div>
       <div class="score-total">
         <div class="tot-num" id="totalScore">—</div>
-        <div class="tot-lbl">/ 12 pts</div>
+        <div class="tot-lbl">/ 120 pts</div>
       </div>
       <div class="verdict-actions">
         <button class="verdict-btn pass" data-verdict="pass">Pass</button>
@@ -464,8 +481,9 @@
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxX4rLg4b-Z5YGQO-xqNm8H4AVW4iNkDWncuKH_uxNilIgQRX42JzI5jLybJHCCOdwE/exec';
 
   // ─── State ────────────────────────────────────────────────────────
-  const KEY   = 'vng_scorecard_tech_v1';
-  const MAXES = { culture: 3, gaming: 2, soft: 3, past: 4 };
+  const KEY     = 'vng_scorecard_tech_v1';
+  const MAXES   = { culture: 5, gaming: 5, soft: 5, past: 5 };
+  const WEIGHTS = { culture: 6, gaming: 4, soft: 6, past: 8 };  // ×pip → weighted pts; max = 30+20+30+40 = 120
   const state = { fields: {}, comments: {}, scores: {}, track: 'Technology', verdict: null };
 
   // ─── Persist ──────────────────────────────────────────────────────
@@ -479,7 +497,7 @@
       if (!raw) return;
       const saved = JSON.parse(raw);
       Object.assign(state, saved);
-      state.track = 'Technology';
+      state.track = 'Technology'; // always locked
       document.querySelectorAll('[data-field]').forEach(i => {
         if (i.readOnly) return;
         if (state.fields[i.dataset.field]) i.value = state.fields[i.dataset.field];
@@ -487,6 +505,7 @@
       document.querySelectorAll('[data-comment]').forEach(t => {
         if (state.comments[t.dataset.comment]) t.value = state.comments[t.dataset.comment];
       });
+      // Restore scores
       Object.entries(state.scores || {}).forEach(([key, val]) => {
         applyScore(key, val, false);
       });
@@ -508,12 +527,18 @@
   // ─── Score helpers ────────────────────────────────────────────────
   function applyScore(key, val, save = true) {
     const max = MAXES[key];
+    const w   = WEIGHTS[key];
     document.querySelectorAll(`.pip[data-key="${key}"]`).forEach(p => {
       p.classList.toggle('on', parseInt(p.dataset.val) <= val);
     });
     const sv = document.getElementById(`sv-${key}`);
     if (sv) {
-      sv.textContent = val ? `${val} / ${max}` : `— / ${max}`;
+      if (val) {
+        const pts = val * w;
+        sv.innerHTML = `${val} / 5 <span style="font-size:10px;font-weight:600;opacity:.55">(${pts} pts)</span>`;
+      } else {
+        sv.innerHTML = `— / 5`;
+      }
       sv.classList.toggle('has-score', !!val);
     }
     if (save) { state.scores[key] = val; persist(); }
@@ -521,8 +546,8 @@
 
   function updateTotal() {
     const keys = Object.keys(MAXES);
-    const scored = keys.filter(k => state.scores[k] != null);
-    const tot = scored.reduce((s, k) => s + (state.scores[k] || 0), 0);
+    const scored = keys.filter(k => state.scores[k] != null && state.scores[k] > 0);
+    const tot = keys.reduce((s, k) => s + (state.scores[k] || 0) * WEIGHTS[k], 0);
     const el = document.getElementById('totalScore');
     if (!el) return;
     if (scored.length === 0) { el.textContent = '—'; return; }
@@ -544,6 +569,7 @@
       const key = p.dataset.key;
       const val = parseInt(p.dataset.val);
       const cur = state.scores[key] || 0;
+      // clicking the same value toggles off
       const next = cur === val ? 0 : val;
       applyScore(key, next);
       updateTotal();
@@ -610,7 +636,7 @@
       scoreGaming:          state.scores.gaming   ?? '',
       scoreSoft:            state.scores.soft     ?? '',
       scorePast:            state.scores.past     ?? '',
-      scoreTotal:           Object.values(state.scores).reduce((s, v) => s + (v || 0), 0),
+      scoreTotal:           Object.keys(WEIGHTS).reduce((s, k) => s + (state.scores[k] || 0) * WEIGHTS[k], 0),
       commentsCulture:      state.comments.culture   || '',
       commentsGaming:       state.comments.gaming    || '',
       commentsSoft:         state.comments.soft      || '',
